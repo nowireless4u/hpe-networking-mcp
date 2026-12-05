@@ -36,6 +36,8 @@ a new MINOR or MAJOR line, pin the prefix you want, for example `:v3.7`.
 - **Dependabot reads `uv.lock`.** Python updates used the `pip` ecosystem, which ignores `uv.lock`, so Dependabot never saw the versions actually locked. They now use the `uv` ecosystem.
 
 ### Added
+- **Dependabot PRs merge themselves once the required checks pass.** Major version bumps still wait for a maintainer. Version bumps and releases stay manual. Dependabot security updates and private vulnerability reporting are now enabled on the repository.
+- **Dependabot no longer proposes Python interpreter upgrades** (for example 3.13 to 3.14). It still refreshes the pinned base image's digest, which is how Debian security fixes arrive.
 - **`SECURITY.md`** asks reporters to use GitHub's private vulnerability reporting, and lists which versions receive fixes and what is in scope.
 
 ## [3.7.0.3] - 2026-10-27
