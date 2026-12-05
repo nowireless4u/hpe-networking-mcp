@@ -1,0 +1,43 @@
+name: Dependabot auto-merge
+
+# Turns on auto-merge for Dependabot PRs. GitHub merges a PR only once the
+# required checks (Lint & Format, Type Check, Tests, Docker Build) pass and the
+# branch is up to date, so nothing reaches main untested.
+#
+# Major version bumps are left for a maintainer to review and merge.
+#
+# Merges made through the built-in GITHUB_TOKEN do not trigger other workflows.
+# Version bumps, tags and releases stay manual (see CHANGELOG.md "Versioning").
+
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    name: Enable auto-merge
+    runs-on: ubuntu-latest
+    # Who opened the PR, not who triggered this run: a re-run by someone else
+    # must not change the decision.
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'nowireless4u/hpe-networking-mcp'
+    steps:
+      - name: Read Dependabot metadata
+        id: meta
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable auto-merge (everything except major bumps)
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Leave major bumps for review
+        if: steps.meta.outputs.update-type == 'version-update:semver-major'
+        run: echo "::notice::Major update (${DEPS}); not auto-merging. A maintainer must review and merge."
+        env:
+          DEPS: ${{ steps.meta.outputs.dependency-names }}

@@ -31,6 +31,13 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "America/New_York"
+    # Python-interpreter upgrades (3.13 -> 3.14) are a deliberate change, not a
+    # routine refresh, and semver would label them "minor", so they would
+    # auto-merge. Keep only digest refreshes of the pinned tag, which carry the
+    # Debian security fixes.
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     labels:
       - "dependencies"
       - "security"
