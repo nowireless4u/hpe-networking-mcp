@@ -43,6 +43,7 @@ a new MINOR or MAJOR line, pin the prefix you want, for example `:v3.7`.
 Thanks to @njohnsn for the reports and fixes that surfaced these.
 
 ### Changed
+- **The image's `uv` binary** goes from 0.13.5 to 0.13.13 (Dependabot, #731).
 - **Versioning is documented** (section above) as `BREAKING.MAJOR.MINOR.PATCH`. The old header claimed Semantic Versioning, which the project has not followed.
 - **Docker images get floating tags.** A release `vA.B.C.D` now also publishes `:vA.B.C`, `:vA.B` and `:vA`, so a deployment can pin a line and still receive patch releases. Exact tags and `:latest` are unchanged.
 - **CI and Security workflows are hardened.** No change to the server or the image.
