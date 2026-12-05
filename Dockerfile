@@ -6,7 +6,7 @@
 FROM ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff AS uv
 FROM denoland/deno:bin-2.9.8@sha256:b507583d3c68ba69f3ed2ce5969ae5b8b70f43421c781279c7aea06435263543 AS deno
 
-FROM python:3.13-slim-trixie@sha256:d3449c0493345868b09708d7056dce5edda3a75233ea86008fc80c934d355a10 AS deps
+FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS deps
 
 # Install uv
 COPY --from=uv /uv /usr/local/bin/uv
@@ -27,14 +27,14 @@ RUN uv sync --locked --no-dev --no-install-project
 # specs. Stdlib-only (json + sqlite3), so it needs no project deps — just the
 # builder script and vendor/. Only the resulting .db ships to the runtime image;
 # the 90 vendored specs stay out of it.
-FROM python:3.13-slim-trixie@sha256:d3449c0493345868b09708d7056dce5edda3a75233ea86008fc80c934d355a10 AS specindex
+FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS specindex
 WORKDIR /app
 COPY scripts/build_spec_index.py ./scripts/build_spec_index.py
 COPY vendor/ ./vendor/
 RUN python scripts/build_spec_index.py /tmp/spec_index.db
 
 # --- Runtime stage ---
-FROM python:3.13-slim-trixie@sha256:d3449c0493345868b09708d7056dce5edda3a75233ea86008fc80c934d355a10
+FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 # Install uv in runtime
 COPY --from=uv /uv /usr/local/bin/uv
