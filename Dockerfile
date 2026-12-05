@@ -36,6 +36,17 @@ RUN python scripts/build_spec_index.py /tmp/spec_index.db
 # --- Runtime stage ---
 FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
+# Debian security fixes released after the pinned base image was built. Only
+# the flagged packages are upgraded, so the image stays close to the pinned base:
+#   openssl / libssl3t64 / openssl-provider-legacy: CVE-2026-107494, CVE-2026-124709 (fixed in 3.5.10-1~deb13u1)
+#   libzstd1: CVE-2026-124851 (fixed in 1.5.7+dfsg-1+deb13u1)
+# Remove this step once Dependabot's digest refresh brings in a base image that
+# already has these versions (the Image Vulnerability Scan will show it).
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade \
+        openssl libssl3t64 openssl-provider-legacy libzstd1 \
+    && rm -rf /var/lib/apt/lists/*
+
 # Install uv in runtime
 COPY --from=uv /uv /usr/local/bin/uv
 

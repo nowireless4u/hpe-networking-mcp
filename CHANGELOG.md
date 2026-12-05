@@ -36,7 +36,8 @@ a new MINOR or MAJOR line, pin the prefix you want, for example `:v3.7`.
   - opentelemetry-api 1.45.1 → 1.45.2 (CVE-2026-126360)
   
   filelock 4.2.4 → 4.3.0 was bumped at the same time.
-- **Base image refreshed** to the current `python:3.13-slim-trixie` digest, for the Debian fixes to OpenSSL (`openssl`, `libssl3t64`, `openssl-provider-legacy`: CVE-2026-107494, CVE-2026-124709), `apt` (CVE-2026-109518), `zlib1g` (CVE-2026-85091) and `libzstd1` (CVE-2026-124851).
+- **Base image refreshed** to the current `python:3.13-slim-trixie` digest. This brings in the Debian fixes for `apt` (CVE-2026-109518) and `zlib1g` (CVE-2026-85091).
+- **Debian packages upgraded in the runtime stage.** Some fixes came out after the base image was built, so the runtime stage upgrades just those packages: OpenSSL (`openssl`, `libssl3t64`, `openssl-provider-legacy`; CVE-2026-107494, CVE-2026-124709) and `libzstd1` (CVE-2026-124851). Once a newer base image includes these fixes, the upgrade step goes away.
 - The security scans had been failing on `main` since 2026-11-02 without anyone noticing. Dependabot security updates now open fix PRs automatically, and those PRs merge once the required checks pass (below).
 
 Thanks to @njohnsn for the reports and fixes that surfaced these.
