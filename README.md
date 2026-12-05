@@ -235,11 +235,12 @@ readinessProbe:
 The pre-built image is available on GitHub Container Registry:
 
 ```
-ghcr.io/nowireless4u/hpe-networking-mcp:latest
-ghcr.io/nowireless4u/hpe-networking-mcp:v3.7.0.1
+ghcr.io/nowireless4u/hpe-networking-mcp:latest      # newest release
+ghcr.io/nowireless4u/hpe-networking-mcp:v3.7        # newest 3.7.x.x: fixes and CVE updates only
+ghcr.io/nowireless4u/hpe-networking-mcp:v3.7.0.4    # one exact release
 ```
 
-Every release is also published under its version tag (`v<version>`, as in the example above). Pin a version tag in production so you can see which build you are running and roll back to it.
+Versions are `BREAKING.MAJOR.MINOR.PATCH` (see [Versioning](CHANGELOG.md#versioning)). Every release is published under its exact tag and under floating tags for each prefix (`:v3.7.0`, `:v3.7`, `:v3`). For production, pin a floating prefix such as `:v3.7` to keep receiving patch releases (bug fixes, CVE updates) without moving to a new feature line, or pin an exact tag to control every change and roll back to a known build.
 
 You can also pull it directly:
 

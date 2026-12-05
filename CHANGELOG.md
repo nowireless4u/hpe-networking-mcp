@@ -2,8 +2,41 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Versioning
+
+Versions have four parts, `BREAKING.MAJOR.MINOR.PATCH`. This is not Semantic Versioning, which
+uses one number for both breaking changes and large releases.
+
+| Part | Bumped when |
+|------|-------------|
+| **BREAKING** | An existing deployment or saved workflow has to change something: a tool or tool mode is removed, a tool is renamed without an alias, an environment variable or secret is renamed, the response envelope changes shape, or a default changes so existing behaviour differs. |
+| **MAJOR** | A large capability or architecture change that breaks nothing: a new platform, a new execution model. |
+| **MINOR** | A new feature within what already exists: a new subsystem, middleware, a large skill, an opt-in toggle. |
+| **PATCH** | Bug fixes, CVE / dependency / base-image updates, and small tweaks (docstrings, a parameter, a single tool). Every automated change is a patch. |
+
+- When a vendor retires an API route and a tool moves to the replacement, that is a **patch**: it restores behaviour.
+- A renamed tool keeps its old name as an alias for at least one MINOR release. Aliases are removed only in a BREAKING release.
+- Any change to the shipped image is released: runtime files under `src/`, the `Dockerfile` and `uv.lock`.
+
+Each release publishes the Docker image under the exact tag (`:v3.7.0.4`) and floating tags for each
+prefix (`:v3.7.0`, `:v3.7`, `:v3`), plus `:latest`. To receive fixes and CVE updates without moving to
+a new MINOR or MAJOR line, pin the prefix you want, for example `:v3.7`.
+
+## [Unreleased]
+
+### Changed
+- **Versioning is documented** (section above) as `BREAKING.MAJOR.MINOR.PATCH`. The old header claimed Semantic Versioning, which the project has not followed.
+- **Docker images get floating tags.** A release `vA.B.C.D` now also publishes `:vA.B.C`, `:vA.B` and `:vA`, so a deployment can pin a line and still receive patch releases. Exact tags and `:latest` are unchanged.
+- **CI and Security workflows are hardened.** No change to the server or the image.
+  - Every GitHub Action is pinned to a full commit SHA, with its version in a comment so Dependabot keeps the pins current (#715).
+  - `ci.yml` and `security.yml` run with a read-only `GITHUB_TOKEN`. The gitleaks job also gets `pull-requests: read` (#714).
+  - Dependencies install with `uv sync --locked`. The old `uv sync --frozen 2>/dev/null || uv sync` fallback hid lockfile failures and quietly re-resolved, so tests could run on packages the audit never checked (#716). `pip-audit` now runs `--locked` as well.
+- **Dependabot reads `uv.lock`.** Python updates used the `pip` ecosystem, which ignores `uv.lock`, so Dependabot never saw the versions actually locked. They now use the `uv` ecosystem.
+
+### Added
+- **`SECURITY.md`** asks reporters to use GitHub's private vulnerability reporting, and lists which versions receive fixes and what is in scope.
 
 ## [3.7.0.3] - 2026-10-27
 
