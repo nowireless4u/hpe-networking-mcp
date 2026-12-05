@@ -72,6 +72,10 @@ dev = [
 [tool.ruff]
 line-length = 120
 target-version = "py312"
+# Ruff 0.17 also formats Python code blocks inside Markdown. INSTRUCTIONS.md and
+# skills/*.md ship in the image and are served to AI clients; their examples are
+# hand-written (aligned comments, sandbox top-level code) and stay as written.
+extend-exclude = ["*.md"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP", "B", "SIM"]
