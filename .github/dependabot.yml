@@ -1,6 +1,8 @@
 version: 2
 updates:
-  - package-ecosystem: "pip"
+  # Python dependencies are locked in uv.lock. The "pip" ecosystem does not read
+  # uv.lock, so it never saw the locked (incl. transitive) versions; "uv" does.
+  - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "weekly"
