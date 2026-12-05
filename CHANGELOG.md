@@ -24,9 +24,26 @@ Each release publishes the Docker image under the exact tag (`:v3.7.0.4`) and fl
 prefix (`:v3.7.0`, `:v3.7`, `:v3`), plus `:latest`. To receive fixes and CVE updates without moving to
 a new MINOR or MAJOR line, pin the prefix you want, for example `:v3.7`.
 
-## [Unreleased]
+## [3.7.0.4] - 2026-12-05
+
+**Patch: security release. Upgrade recommended for every deployment.** No tool, parameter or behaviour changes.
+
+### Security
+- **Python dependencies patched for 6 CVEs:**
+  - dnspython 2.8.0 → 2.9.2 (CVE-2026-114605, CVE-2026-128089)
+  - joserfc 1.7.2 → 1.7.6 (CVE-2026-119283, CVE-2026-119284)
+  - msgpack 1.2.1 → 1.2.3 (CVE-2026-114613)
+  - opentelemetry-api 1.45.1 → 1.45.2 (CVE-2026-126360)
+  
+  filelock 4.2.4 → 4.3.0 was bumped at the same time.
+- **Base image refreshed** to the current `python:3.13-slim-trixie` digest. This brings in the Debian fixes for `apt` (CVE-2026-109518) and `zlib1g` (CVE-2026-85091).
+- **Debian packages upgraded in the runtime stage.** Some fixes came out after the base image was built, so the runtime stage upgrades just those packages: OpenSSL (`openssl`, `libssl3t64`, `openssl-provider-legacy`; CVE-2026-107494, CVE-2026-124709) and `libzstd1` (CVE-2026-124851). Once a newer base image includes these fixes, the upgrade step goes away.
+- The security scans had been failing on `main` since 2026-11-02 without anyone noticing. Dependabot security updates now open fix PRs automatically, and those PRs merge once the required checks pass (below).
+
+Thanks to @njohnsn for the reports and fixes that surfaced these.
 
 ### Changed
+- **The image's `uv` binary** goes from 0.13.5 to 0.13.13 (Dependabot, #731).
 - **Versioning is documented** (section above) as `BREAKING.MAJOR.MINOR.PATCH`. The old header claimed Semantic Versioning, which the project has not followed.
 - **Docker images get floating tags.** A release `vA.B.C.D` now also publishes `:vA.B.C`, `:vA.B` and `:vA`, so a deployment can pin a line and still receive patch releases. Exact tags and `:latest` are unchanged.
 - **CI and Security workflows are hardened.** No change to the server or the image.
