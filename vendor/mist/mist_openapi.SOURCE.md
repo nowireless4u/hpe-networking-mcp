@@ -8,9 +8,9 @@
 
 ## Current sync
 
-- **Spec API version**: `2611.1.4` (per the spec's `info.version` field)
-- **Upstream blob SHA**: `6279696db1f4a5889a321ac961c02192a003671c`
-- **Vendored at**: 2026-12-16
+- **Spec API version**: `2611.1.5` (per the spec's `info.version` field)
+- **Upstream blob SHA**: `4768a21dc79d219d815abc58486d01c4167839bc`
+- **Vendored at**: 2026-12-17
 
 ## License
 
