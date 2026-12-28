@@ -6,7 +6,7 @@
 FROM ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 AS uv
 FROM denoland/deno:bin-2.9.9@sha256:74bca2de49326b26819757c96ba4f88a1dc38e4e63e02793a34891a5f5e704b9 AS deno
 
-FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS deps
+FROM python:3.13-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS deps
 
 # Install uv
 COPY --from=uv /uv /usr/local/bin/uv
@@ -27,14 +27,14 @@ RUN uv sync --locked --no-dev --no-install-project
 # specs. Stdlib-only (json + sqlite3), so it needs no project deps — just the
 # builder script and vendor/. Only the resulting .db ships to the runtime image;
 # the 90 vendored specs stay out of it.
-FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS specindex
+FROM python:3.13-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS specindex
 WORKDIR /app
 COPY scripts/build_spec_index.py ./scripts/build_spec_index.py
 COPY vendor/ ./vendor/
 RUN python scripts/build_spec_index.py /tmp/spec_index.db
 
 # --- Runtime stage ---
-FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+FROM python:3.13-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
 
 # Debian security fixes released after the pinned base image was built. Only
 # the flagged packages are upgraded, so the image stays close to the pinned base:
